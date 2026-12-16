@@ -9,8 +9,7 @@
     project: "Project",
     code: "Code",
     demo: "Demo",
-    dataset: "Dataset",
-    model: "Model"
+    dataset: "Dataset"
   };
 
   function escapeHtml(str) {
@@ -121,6 +120,25 @@
     return list.map(renderOne).join(", ");
   }
 
+  function renderThumb(pub) {
+    if (pub.video) {
+      const posterAttr = pub.teaser ? ` poster="${escapeHtml(pub.teaser)}"` : "";
+      return `
+        <div class="pub-thumb">
+          <video autoplay loop muted playsinline preload="metadata"${posterAttr} aria-label="${escapeHtml(pub.title)}">
+            <source src="${escapeHtml(pub.video)}" type="video/mp4" />
+          </video>
+        </div>`;
+    }
+    if (pub.teaser) {
+      return `
+        <div class="pub-thumb">
+          <img src="${escapeHtml(pub.teaser)}" alt="${escapeHtml(pub.title)}" loading="lazy" />
+        </div>`;
+    }
+    return "";
+  }
+
   function renderPublications() {
     const allLink = document.getElementById("scholar-all-link");
     if (data.scholarUrl) {
@@ -141,10 +159,8 @@
               ? `<a href="${escapeHtml(primaryUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(pub.title)}</a>`
               : escapeHtml(pub.title);
 
-            const hasThumb = Boolean(pub.teaser);
-            const thumbHtml = hasThumb
-              ? `<div class="pub-thumb"><img src="${escapeHtml(pub.teaser)}" alt="${escapeHtml(pub.title)}" loading="lazy" /></div>`
-              : "";
+            const hasMedia = Boolean(pub.video || pub.teaser);
+            const thumbHtml = renderThumb(pub);
 
             const venueCls = pub.isPreprint ? "pub-venue is-preprint" : "pub-venue";
             const oralHtml = pub.highlight
@@ -173,7 +189,7 @@
             const noteHtml = pub.note ? `<p class="pub-note">${escapeHtml(pub.note)}</p>` : "";
 
             return `
-              <article class="pub-item${hasThumb ? "" : " no-thumb"}">
+              <article class="pub-item${hasMedia ? "" : " no-thumb"}">
                 ${thumbHtml}
                 <div class="pub-body">
                   <p class="pub-title">${titleHtml}</p>
@@ -182,7 +198,6 @@
                     <strong class="${venueCls}">${escapeHtml(pub.venue)}</strong>${oralHtml}
                     <span class="pub-links">${linksHtml}${bibBtn}</span>
                   </p>
-                  ${pub.summary ? `<p class="pub-summary">${escapeHtml(pub.summary)}</p>` : ""}
                   ${noteHtml}
                   ${bibBox}
                 </div>

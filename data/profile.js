@@ -2,7 +2,7 @@
  * Structured data for Chengtang Yao's personal academic homepage.
  *
  * Edit this file to update bio, news, experience, internships, publications,
- * portrait photo, or paper thumbnails. No build step required.
+ * portrait photo, or paper thumbnails/videos. No build step required.
  */
 window.SITE_DATA = {
   profile: {
@@ -26,7 +26,7 @@ window.SITE_DATA = {
   news: [
     {
       date: "[2026.11]",
-      html: "Released <strong>CogACT2</strong>: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation (<a href=\"https://arxiv.org/abs/2611.37948\" target=\"_blank\" rel=\"noopener noreferrer\">arXiv</a>, <a href=\"https://microsoft.github.io/CogACT2\" target=\"_blank\" rel=\"noopener noreferrer\">Project</a>)."
+      html: "Released <strong>CogACT2</strong>: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation (<a href=\"https://arxiv.org/abs/2611.37948\" target=\"_blank\" rel=\"noopener noreferrer\">arXiv</a>, <a href=\"https://microsoft.github.io/CogACT2\" target=\"_blank\" rel=\"noopener noreferrer\">Project</a>, <a href=\"https://github.com/microsoft/cogact2\" target=\"_blank\" rel=\"noopener noreferrer\">Code</a>)."
     },
     {
       date: "[2026.09]",
@@ -34,11 +34,11 @@ window.SITE_DATA = {
     },
     {
       date: "[2026.08]",
-      html: "Released <strong>BCP</strong> (<a href=\"https://fleetfootwork.github.io/BCP/\" target=\"_blank\" rel=\"noopener noreferrer\">Project</a>) and <strong>Dense Metric Depth Completion from Sparse dToF</strong> (<strong>CVPR 2026</strong>)."
+      html: "Released <strong>BCP</strong> (<a href=\"https://fleetfootwork.github.io/BCP/\" target=\"_blank\" rel=\"noopener noreferrer\">Project</a>) and <strong>Dense Metric Depth Completion from Sparse dToF</strong> (<strong>CVPR 2026</strong>, <a href=\"https://vclab.kaist.ac.kr/cvpr2026p3/\" target=\"_blank\" rel=\"noopener noreferrer\">Project</a>)."
     },
     {
       date: "[2026.05]",
-      html: "<strong>VITRA</strong> (Scalable VLA Model Pretraining with Real-Life Human Activity Videos) appeared at <strong>ICRA 2026</strong> (<a href=\"https://microsoft.github.io/VITRA/\" target=\"_blank\" rel=\"noopener noreferrer\">Project</a>)."
+      html: "<strong>VITRA</strong> appeared at <strong>ICRA 2026</strong> (<a href=\"https://microsoft.github.io/VITRA/\" target=\"_blank\" rel=\"noopener noreferrer\">Project</a>, <a href=\"https://github.com/microsoft/VITRA\" target=\"_blank\" rel=\"noopener noreferrer\">Code</a>)."
     },
     {
       date: "[2025.10]",
@@ -106,10 +106,12 @@ window.SITE_DATA = {
           note: "* Core Contributor",
           venue: "arXiv 2026",
           isPreprint: true,
+          video: "assets/img/pubs/cogact2.mp4",
           teaser: "assets/img/pubs/cogact2.jpg",
           links: {
             paper: "https://arxiv.org/abs/2611.37948",
-            project: "https://microsoft.github.io/CogACT2"
+            project: "https://microsoft.github.io/CogACT2",
+            code: "https://github.com/microsoft/cogact2"
           },
           bibtex: `@article{liang2026cogact2,
   title   = {CogACT2: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation},
@@ -127,7 +129,9 @@ window.SITE_DATA = {
           venue: "CVPR 2026",
           teaser: "assets/img/pubs/dtof_depth.jpg",
           links: {
-            paper: "https://arxiv.org/abs/2608.04737"
+            paper: "https://arxiv.org/abs/2608.04737",
+            project: "https://vclab.kaist.ac.kr/cvpr2026p3/",
+            code: "https://github.com/KAIST-VCLAB/dense_dtof_depth"
           },
           bibtex: `@inproceedings{kim2026dense,
   title     = {Dense Metric Depth Completion from Sparse Direct Time-of-Flight Sensors},
@@ -146,6 +150,7 @@ window.SITE_DATA = {
           ],
           venue: "arXiv 2026",
           isPreprint: true,
+          video: "assets/img/pubs/bcp.mp4",
           teaser: "assets/img/pubs/bcp.jpg",
           links: {
             paper: "https://arxiv.org/abs/2608.03483",
@@ -191,10 +196,13 @@ window.SITE_DATA = {
             "Jiaolong Yang", "Baining Guo"
           ],
           venue: "ICRA 2026",
+          video: "assets/img/pubs/vitra.mp4",
           teaser: "assets/img/pubs/vitra.jpg",
           links: {
             paper: "https://arxiv.org/abs/2510.21571",
-            project: "https://microsoft.github.io/VITRA/"
+            project: "https://microsoft.github.io/VITRA/",
+            code: "https://github.com/microsoft/VITRA",
+            dataset: "https://huggingface.co/datasets/VITRA-VLA/VITRA-1M"
           },
           bibtex: `@inproceedings{li2026vitra,
   title     = {Scalable Vision-Language-Action Model Pretraining for Robotic Manipulation with Real-Life Human Activity Videos},
@@ -241,8 +249,7 @@ window.SITE_DATA = {
           links: {
             paper: "https://arxiv.org/abs/2505.13061",
             code: "https://github.com/YaoChengTang/3D-Visual-Illusion-Depth-Estimation",
-            dataset: "https://huggingface.co/datasets/AdamYao/3D_Visual_Illusion_Depth_Estimation",
-            model: "https://huggingface.co/AdamYao/3D_Visual_Illusion_Depth_Estimation"
+            dataset: "https://huggingface.co/datasets/AdamYao/3D_Visual_Illusion_Depth_Estimation"
           },
           bibtex: `@inproceedings{yao2025illusion,
   title     = {3D Visual Illusion Depth Estimation},
@@ -261,7 +268,8 @@ window.SITE_DATA = {
           isPreprint: true,
           teaser: "assets/img/pubs/transparent_stereo.jpg",
           links: {
-            paper: "https://arxiv.org/abs/2505.14008"
+            paper: "https://arxiv.org/abs/2505.14008",
+            code: "https://github.com/BFZD233/TranScene"
           },
           bibtex: `@article{liu2025multilabel,
   title   = {Multi-Label Stereo Matching for Transparent Scene Depth Estimation},
@@ -277,9 +285,11 @@ window.SITE_DATA = {
             "Jiaxi Zeng", "Chengtang Yao", "Yuwei Wu", "Yunde Jia"
           ],
           venue: "ECCV 2024",
+          video: "assets/img/pubs/temporal_stereo.mp4",
           teaser: "assets/img/pubs/temporal_stereo.jpg",
           links: {
-            paper: "https://arxiv.org/abs/2407.11950"
+            paper: "https://arxiv.org/abs/2407.11950",
+            code: "https://github.com/jiaxiZeng/Temporally-Consistent-Stereo-Matching"
           },
           bibtex: `@inproceedings{zeng2024temporally,
   title     = {Temporally Consistent Stereo Matching},
@@ -297,7 +307,7 @@ window.SITE_DATA = {
           venue: "ICCV 2023",
           teaser: "assets/img/pubs/sparse_3d_lane.jpg",
           links: {
-            paper: "https://doi.org/10.1109/ICCV51070.2023.00768",
+            paper: "https://openaccess.thecvf.com/content/ICCV2023/papers/Yao_Sparse_Point_Guided_3D_Lane_Detection_ICCV_2023_paper.pdf",
             code: "https://github.com/YaoChengTang/Sparse-Point-Guided-3D-Lane-Detection"
           },
           bibtex: `@inproceedings{yao2023sparse,
@@ -316,7 +326,8 @@ window.SITE_DATA = {
           venue: "ICCV 2023",
           teaser: "assets/img/pubs/pcv_stereo.jpg",
           links: {
-            paper: "https://openaccess.thecvf.com/content/ICCV2023/papers/Zeng_Parameterized_Cost_Volume_for_Stereo_Matching_ICCV_2023_paper.pdf"
+            paper: "https://openaccess.thecvf.com/content/ICCV2023/papers/Zeng_Parameterized_Cost_Volume_for_Stereo_Matching_ICCV_2023_paper.pdf",
+            code: "https://github.com/jiaxiZeng/Parameterized-Cost-Volume-for-Stereo-Matching"
           },
           bibtex: `@inproceedings{zeng2023parameterized,
   title     = {Parameterized Cost Volume for Stereo Matching},

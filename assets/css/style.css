@@ -46,27 +46,7 @@ a:focus {
 .page {
   max-width: 880px;
   margin: 0 auto;
-  padding: 20px 24px 56px;
-}
-
-/* Simple right-aligned section anchors */
-.top-nav {
-  display: flex;
-  justify-content: flex-end;
-  gap: 18px;
-  padding-bottom: 14px;
-  margin-bottom: 22px;
-  border-bottom: 1px solid var(--border);
-  font-size: 14px;
-}
-
-.top-nav a {
-  color: var(--text-secondary);
-}
-
-.top-nav a:hover {
-  color: var(--link);
-  text-decoration: none;
+  padding: 36px 24px 56px;
 }
 
 /* Profile / Bio */
@@ -270,7 +250,7 @@ a:focus {
 .pub-list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .pub-item {
@@ -308,13 +288,15 @@ a:focus {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
 }
 
-.pub-thumb img {
+.pub-thumb img,
+.pub-thumb video {
   display: block;
   max-width: 100%;
   max-height: 100%;
   width: auto;
   height: auto;
   object-fit: contain;
+  border-radius: 2px;
 }
 
 .pub-body {
@@ -350,7 +332,7 @@ a:focus {
 }
 
 .pub-venue-line {
-  margin: 3px 0 4px;
+  margin: 3px 0 2px;
   font-size: 14px;
   line-height: 1.5;
 }
@@ -399,13 +381,6 @@ a:focus {
   margin: 2px 0 0;
   font-size: 12.8px;
   color: var(--text-muted);
-}
-
-.pub-summary {
-  margin: 4px 0 0;
-  font-size: 13.6px;
-  color: var(--text-muted);
-  line-height: 1.52;
 }
 
 .bib-box {
@@ -466,7 +441,7 @@ a:focus {
 /* Responsive */
 @media (max-width: 680px) {
   .page {
-    padding: 16px 16px 40px;
+    padding: 20px 16px 40px;
   }
 
   .profile {
