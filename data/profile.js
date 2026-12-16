@@ -33,6 +33,10 @@ window.SITE_DATA = {
       html: "<strong>MoGe-3</strong> was accepted to <strong>NeurIPS 2026</strong> (<a href=\"https://qft-333.github.io/moge3page/\" target=\"_blank\" rel=\"noopener noreferrer\">Project</a>, <a href=\"https://github.com/microsoft/MoGe\" target=\"_blank\" rel=\"noopener noreferrer\">Code</a>)."
     },
     {
+      date: "[2026.08]",
+      html: "Released <strong>BCP</strong> (<a href=\"https://fleetfootwork.github.io/BCP/\" target=\"_blank\" rel=\"noopener noreferrer\">Project</a>) and <strong>Dense Metric Depth Completion from Sparse dToF</strong> (<strong>CVPR 2026</strong>)."
+    },
+    {
       date: "[2026.05]",
       html: "<strong>VITRA</strong> (Scalable VLA Model Pretraining with Real-Life Human Activity Videos) appeared at <strong>ICRA 2026</strong> (<a href=\"https://microsoft.github.io/VITRA/\" target=\"_blank\" rel=\"noopener noreferrer\">Project</a>)."
     },
@@ -50,8 +54,8 @@ window.SITE_DATA = {
       description:
         "Research on 3D vision, spatial intelligence, and embodied AI.",
       bullets: [
-        "Embodied AI & Vision-Language-Action (VLA) models for generalizable robotic manipulation (CogACT2, VITRA).",
-        "3D geometry and metric depth estimation (MoGe-3)."
+        "Embodied AI & Vision-Language-Action (VLA) models for generalizable robotic manipulation (CogACT2, VITRA, BCP).",
+        "3D geometry and metric depth estimation (MoGe-3, dToF Depth Completion)."
       ]
     },
     {
@@ -102,8 +106,6 @@ window.SITE_DATA = {
           note: "* Core Contributor",
           venue: "arXiv 2026",
           isPreprint: true,
-          summary:
-            "Pretraining simple, scalable VLA architectures for strong and generalizable robotic manipulation.",
           teaser: "assets/img/pubs/cogact2.jpg",
           links: {
             paper: "https://arxiv.org/abs/2611.37948",
@@ -117,6 +119,46 @@ window.SITE_DATA = {
 }`
         },
         {
+          id: "dtof-depth-2026",
+          title: "Dense Metric Depth Completion from Sparse Direct Time-of-Flight Sensors",
+          authors: [
+            "Hakyeong Kim", "Ruicheng Wang", "Chengtang Yao", "Jiaolong Yang", "Min H. Kim"
+          ],
+          venue: "CVPR 2026",
+          teaser: "assets/img/pubs/dtof_depth.jpg",
+          links: {
+            paper: "https://arxiv.org/abs/2608.04737"
+          },
+          bibtex: `@inproceedings{kim2026dense,
+  title     = {Dense Metric Depth Completion from Sparse Direct Time-of-Flight Sensors},
+  author    = {Kim, Hakyeong and Wang, Ruicheng and Yao, Chengtang and Yang, Jiaolong and Kim, Min H.},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2026}
+}`
+        },
+        {
+          id: "bcp-2026",
+          title:
+            "Continue or Replan? Bernoulli-Continuation Policy Learning for Adaptive Horizon Execution",
+          authors: [
+            "Weichen Xu", "Zhenhua Liu", "Lin Luo", "Yaobo Liang", "Chengtang Yao",
+            "Qingyu Mei", "Jian Cao", "Xixin Cao", "Xing Zhang", "Jiaolong Yang", "Baining Guo"
+          ],
+          venue: "arXiv 2026",
+          isPreprint: true,
+          teaser: "assets/img/pubs/bcp.jpg",
+          links: {
+            paper: "https://arxiv.org/abs/2608.03483",
+            project: "https://fleetfootwork.github.io/BCP/"
+          },
+          bibtex: `@article{xu2026continue,
+  title   = {Continue or Replan? Bernoulli-Continuation Policy Learning for Adaptive Horizon Execution},
+  author  = {Xu, Weichen and Liu, Zhenhua and Luo, Lin and Liang, Yaobo and Yao, Chengtang and Mei, Qingyu and Cao, Jian and Cao, Xixin and Zhang, Xing and Yang, Jiaolong and Guo, Baining},
+  journal = {arXiv preprint arXiv:2608.03483},
+  year    = {2026}
+}`
+        },
+        {
           id: "moge3-2026",
           title:
             "MoGe-3: Fine-Detail Monocular Geometry Estimation with Self-Guided Sparse Volumetric Refinement",
@@ -125,8 +167,6 @@ window.SITE_DATA = {
             "Chengtang Yao", "Jianfeng Xiang", "Jiaolong Yang"
           ],
           venue: "NeurIPS 2026",
-          summary:
-            "Fine-detail monocular geometry estimation via self-guided sparse volumetric refinement.",
           teaser: "assets/img/pubs/moge3.jpg",
           links: {
             paper: "https://arxiv.org/abs/2607.17967",
@@ -151,8 +191,6 @@ window.SITE_DATA = {
             "Jiaolong Yang", "Baining Guo"
           ],
           venue: "ICRA 2026",
-          summary:
-            "Scalable VLA pretraining leveraging large-scale real-life human activity videos for robotic manipulation.",
           teaser: "assets/img/pubs/vitra.jpg",
           links: {
             paper: "https://arxiv.org/abs/2510.21571",
@@ -179,8 +217,6 @@ window.SITE_DATA = {
           ],
           venue: "ICCV 2025",
           highlight: "Oral, Top 0.57%",
-          summary:
-            "Systematic study and fusion of monocular depth priors for generalized stereo matching.",
           teaser: "assets/img/pubs/monocular_priors_stereo.jpg",
           links: {
             paper: "https://arxiv.org/abs/2505.14414",
@@ -201,8 +237,6 @@ window.SITE_DATA = {
             "Chengtang Yao", "Zhidan Liu", "Jiaxi Zeng", "Lidong Yu", "Yuwei Wu", "Yunde Jia"
           ],
           venue: "NeurIPS 2025",
-          summary:
-            "Benchmarking and resolving depth estimation failures on 3D visual illusions.",
           teaser: "assets/img/pubs/visual_illusion.jpg",
           links: {
             paper: "https://arxiv.org/abs/2505.13061",
@@ -218,14 +252,49 @@ window.SITE_DATA = {
 }`
         },
         {
+          id: "transparent-stereo-2025",
+          title: "Multi-Label Stereo Matching for Transparent Scene Depth Estimation",
+          authors: [
+            "Zhidan Liu", "Chengtang Yao", "Jiaxi Zeng", "Yuwei Wu", "Yunde Jia"
+          ],
+          venue: "arXiv 2025",
+          isPreprint: true,
+          teaser: "assets/img/pubs/transparent_stereo.jpg",
+          links: {
+            paper: "https://arxiv.org/abs/2505.14008"
+          },
+          bibtex: `@article{liu2025multilabel,
+  title   = {Multi-Label Stereo Matching for Transparent Scene Depth Estimation},
+  author  = {Liu, Zhidan and Yao, Chengtang and Zeng, Jiaxi and Wu, Yuwei and Jia, Yunde},
+  journal = {arXiv preprint arXiv:2505.14008},
+  year    = {2025}
+}`
+        },
+        {
+          id: "temporal-stereo-2024",
+          title: "Temporally Consistent Stereo Matching",
+          authors: [
+            "Jiaxi Zeng", "Chengtang Yao", "Yuwei Wu", "Yunde Jia"
+          ],
+          venue: "ECCV 2024",
+          teaser: "assets/img/pubs/temporal_stereo.jpg",
+          links: {
+            paper: "https://arxiv.org/abs/2407.11950"
+          },
+          bibtex: `@inproceedings{zeng2024temporally,
+  title     = {Temporally Consistent Stereo Matching},
+  author    = {Zeng, Jiaxi and Yao, Chengtang and Wu, Yuwei and Jia, Yunde},
+  booktitle = {European Conference on Computer Vision (ECCV)},
+  year      = {2024}
+}`
+        },
+        {
           id: "sparse-3d-lane-2023",
           title: "Sparse Point Guided 3D Lane Detection",
           authors: [
             "Chengtang Yao", "Lidong Yu", "Yuwei Wu", "Yunde Jia"
           ],
           venue: "ICCV 2023",
-          summary:
-            "Sparse 3D point representation for accurate monocular 3D lane detection.",
           teaser: "assets/img/pubs/sparse_3d_lane.jpg",
           links: {
             paper: "https://doi.org/10.1109/ICCV51070.2023.00768",
@@ -239,14 +308,30 @@ window.SITE_DATA = {
 }`
         },
         {
+          id: "pcv-stereo-2023",
+          title: "Parameterized Cost Volume for Stereo Matching",
+          authors: [
+            "Jiaxi Zeng", "Chengtang Yao", "Lidong Yu", "Yuwei Wu", "Yunde Jia"
+          ],
+          venue: "ICCV 2023",
+          teaser: "assets/img/pubs/pcv_stereo.jpg",
+          links: {
+            paper: "https://openaccess.thecvf.com/content/ICCV2023/papers/Zeng_Parameterized_Cost_Volume_for_Stereo_Matching_ICCV_2023_paper.pdf"
+          },
+          bibtex: `@inproceedings{zeng2023parameterized,
+  title     = {Parameterized Cost Volume for Stereo Matching},
+  author    = {Zeng, Jiaxi and Yao, Chengtang and Yu, Lidong and Wu, Yuwei and Jia, Yunde},
+  booktitle = {IEEE/CVF International Conference on Computer Vision (ICCV)},
+  year      = {2023}
+}`
+        },
+        {
           id: "foggystereo-2022",
           title: "FoggyStereo: Stereo Matching with Fog Volume Representation",
           authors: [
             "Chengtang Yao", "Lidong Yu"
           ],
           venue: "CVPR 2022",
-          summary:
-            "Fog volume representation exploiting atmospheric scattering cues for stereo matching in foggy scenes.",
           teaser: "assets/img/pubs/foggystereo.jpg",
           links: {
             paper: "https://doi.org/10.1109/CVPR52688.2022.01270",
@@ -267,8 +352,6 @@ window.SITE_DATA = {
             "Chengtang Yao", "Yunde Jia", "Huijun Di", "Pengxiang Li", "Yuwei Wu"
           ],
           venue: "CVPR 2021",
-          summary:
-            "Hierarchical cost decomposition model for efficient high-resolution stereo matching.",
           teaser: "assets/img/pubs/decnet.jpg",
           links: {
             paper: "https://arxiv.org/abs/2104.07516",
