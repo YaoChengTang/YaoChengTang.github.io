@@ -5,9 +5,8 @@
   if (!data) return;
 
   const LINK_LABELS = {
-    project: "Project",
     paper: "Paper",
-    doi: "DOI",
+    project: "Project",
     code: "Code",
     demo: "Demo",
     dataset: "Dataset",
@@ -23,33 +22,11 @@
       .replace(/'/g, "&#39;");
   }
 
-  function renderSpatialMotif() {
-    return `
-      <div class="spatial-motif" aria-hidden="true">
-        <svg viewBox="0 0 180 148" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M18 118 L90 88 L162 118 L90 144 Z" stroke="currentColor" stroke-width="0.9" opacity="0.6"/>
-          <path d="M18 76 L90 46 L162 76 L90 102 Z" stroke="currentColor" stroke-width="0.9" opacity="0.85"/>
-          <path d="M44 40 L90 20 L136 40 L90 58 Z" stroke="currentColor" stroke-width="0.9"/>
-          <line x1="90" y1="20" x2="90" y2="144" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 3" opacity="0.6"/>
-          <line x1="44" y1="40" x2="18" y2="118" stroke="currentColor" stroke-width="0.7" opacity="0.45"/>
-          <line x1="136" y1="40" x2="162" y2="118" stroke="currentColor" stroke-width="0.7" opacity="0.45"/>
-          <circle cx="90" cy="58" r="2.2" fill="currentColor"/>
-          <circle cx="90" cy="102" r="2.2" fill="currentColor" opacity="0.6"/>
-        </svg>
-        <div class="spatial-motif-caption">3D Vision<br/>Spatial Intelligence<br/>Embodied AI</div>
-      </div>`;
-  }
-
-  function renderHero() {
+  function renderProfile() {
     const p = data.profile;
-    document.title = `${p.name} — ${p.role}`;
-    document.getElementById("nav-wordmark").textContent = p.name;
-    document.getElementById("profile-role").textContent = p.role;
+    document.title = `${p.name}'s Homepage`;
     document.getElementById("profile-name").textContent = p.name;
-    document.getElementById("profile-thesis").innerHTML = p.thesis || "";
-
-    const bioEl = document.getElementById("profile-bio");
-    bioEl.innerHTML = (p.bio || []).map((para) => `<p>${escapeHtml(para)}</p>`).join("");
+    document.getElementById("profile-affil").textContent = p.affiliation || "";
 
     const linksEl = document.getElementById("profile-links");
     linksEl.innerHTML = (p.links || [])
@@ -57,73 +34,71 @@
       .map((l) => {
         const isMail = l.url.startsWith("mailto:");
         const attrs = isMail ? "" : ' target="_blank" rel="noopener noreferrer"';
-        const arrow = isMail ? "" : '<span class="arrow" aria-hidden="true">&#8599;</span>';
-        return `<a class="inline-link" href="${escapeHtml(l.url)}"${attrs}><span>${escapeHtml(l.label)}</span>${arrow}</a>`;
+        return `<a href="${escapeHtml(l.url)}"${attrs}>${escapeHtml(l.label)}</a>`;
       })
-      .join("");
+      .join('<span class="sep">/</span>');
 
-    const asideEl = document.getElementById("hero-aside");
-    if (p.portrait) {
-      const cap = p.portraitCaption ? `<figcaption>${escapeHtml(p.portraitCaption)}</figcaption>` : "";
-      asideEl.innerHTML = `
-        <figure class="portrait-figure">
-          <img src="${escapeHtml(p.portrait)}" alt="Portrait of ${escapeHtml(p.name)}" />
-          ${cap}
-        </figure>`;
+    const bioEl = document.getElementById("profile-bio");
+    bioEl.innerHTML = (p.bio || []).map((para) => `<p>${para}</p>`).join("");
+
+    const photoEl = document.getElementById("profile-photo");
+    if (p.photo) {
+      photoEl.hidden = false;
+      photoEl.innerHTML = `<img src="${escapeHtml(p.photo)}" alt="${escapeHtml(p.name)}" />`;
     } else {
-      asideEl.innerHTML = renderSpatialMotif();
+      photoEl.hidden = true;
+      photoEl.innerHTML = "";
     }
   }
 
-  function renderExperience() {
-    const ledger = document.getElementById("experience-ledger");
-    ledger.innerHTML = (data.experience || [])
-      .map((item) => {
-        const locHtml = item.location
-          ? `<span class="ledger-rail-sub">${escapeHtml(item.location)}</span>`
-          : "";
+  function renderNews() {
+    const listEl = document.getElementById("news-list");
+    listEl.innerHTML = (data.news || [])
+      .map(
+        (item) => `
+        <li>
+          <span class="news-date">${escapeHtml(item.date)}</span>
+          <span class="news-text">${item.html}</span>
+        </li>`
+      )
+      .join("");
+  }
 
-        const highlightsHtml =
-          Array.isArray(item.highlights) && item.highlights.length
-            ? `<ul class="ledger-highlights">${item.highlights
-                .map((h) => `<li>${escapeHtml(h)}</li>`)
+  function renderExperience() {
+    const listEl = document.getElementById("exp-list");
+    listEl.innerHTML = (data.experience || [])
+      .map((exp) => {
+        const bullets =
+          Array.isArray(exp.bullets) && exp.bullets.length
+            ? `<ul class="exp-bullets">${exp.bullets
+                .map((b) => `<li>${escapeHtml(b)}</li>`)
                 .join("")}</ul>`
             : "";
 
-        const internsHtml =
-          Array.isArray(item.internships) && item.internships.length
-            ? `<div class="intern-grid">${item.internships
-                .map((intern) => {
-                  const per = intern.period
-                    ? `<div class="intern-period">${escapeHtml(intern.period)}</div>`
-                    : "";
-                  const note = intern.note
-                    ? `<p class="intern-note">${escapeHtml(intern.note)}</p>`
-                    : "";
-                  return `
-                    <div class="intern-item">
-                      <div class="intern-org">${escapeHtml(intern.organization)}</div>
-                      <div class="intern-role">${escapeHtml(intern.role)}</div>
-                      ${per}
-                      ${note}
-                    </div>`;
+        const interns =
+          Array.isArray(exp.internships) && exp.internships.length
+            ? `<ul class="intern-list">${exp.internships
+                .map((it) => {
+                  const per = it.period ? ` (${escapeHtml(it.period)})` : "";
+                  const note = it.note ? `: ${escapeHtml(it.note)}` : "";
+                  return `<li><strong>${escapeHtml(it.organization)}</strong>${per}${note}</li>`;
                 })
-                .join("")}</div>`
+                .join("")}</ul>`
             : "";
 
         return `
-          <article class="ledger-row">
-            <div class="ledger-rail">${escapeHtml(item.period)}${locHtml}</div>
-            <div class="ledger-main">
-              <div class="ledger-title-line">
-                <h3 class="ledger-org">${escapeHtml(item.organization)}</h3>
-                <span class="ledger-role">${escapeHtml(item.role)}</span>
+          <div class="exp-item">
+            <div class="exp-period">${escapeHtml(exp.period)}</div>
+            <div class="exp-content">
+              <div class="exp-header">
+                <span class="exp-org">${escapeHtml(exp.organization)}</span>,
+                <span class="exp-role">${escapeHtml(exp.role)}</span>
               </div>
-              ${item.summary ? `<p class="ledger-summary">${escapeHtml(item.summary)}</p>` : ""}
-              ${highlightsHtml}
-              ${internsHtml}
+              ${exp.description ? `<p class="exp-desc">${escapeHtml(exp.description)}</p>` : ""}
+              ${bullets}
+              ${interns}
             </div>
-          </article>`;
+          </div>`;
       })
       .join("");
   }
@@ -131,24 +106,19 @@
   function formatAuthors(authors) {
     const target = (data.profile.authorMatchName || "").toLowerCase();
     const list = authors || [];
-    // Keep very long multi-institution author lists readable while always showing Chengtang Yao.
     if (list.length > 10) {
       const idx = list.findIndex((a) => a.toLowerCase() === target);
       const head = list.slice(0, Math.max(6, idx + 1));
       const rendered = head
-        .map((name) =>
-          name.toLowerCase() === target
-            ? `<span class="me">${escapeHtml(name)}</span>`
-            : escapeHtml(name)
+        .map((n) =>
+          n.toLowerCase() === target ? `<span class="me">${escapeHtml(n)}</span>` : escapeHtml(n)
         )
         .join(", ");
-      return `${rendered}, et al. (${list.length} authors)`;
+      return `${rendered}, et al.`;
     }
     return list
-      .map((name) =>
-        name.toLowerCase() === target
-          ? `<span class="me">${escapeHtml(name)}</span>`
-          : escapeHtml(name)
+      .map((n) =>
+        n.toLowerCase() === target ? `<span class="me">${escapeHtml(n)}</span>` : escapeHtml(n)
       )
       .join(", ");
   }
@@ -157,135 +127,122 @@
     const allLink = document.getElementById("scholar-all-link");
     if (data.scholarUrl) {
       allLink.href = data.scholarUrl;
-      allLink.innerHTML = `${escapeHtml(data.scholarLinkLabel || "Full list on Google Scholar")} &#8599;`;
+      allLink.textContent = `[${data.scholarLinkLabel || "Full list on Google Scholar"}]`;
     } else {
       allLink.hidden = true;
     }
 
     const container = document.getElementById("pub-groups");
-    const bibMap = new Map();
-
     container.innerHTML = (data.publicationGroups || [])
       .map((group) => {
-        const papers = group.papers || [];
-        const rowsHtml = papers
-          .map((paper) => {
-            if (paper.bibtex) bibMap.set(paper.id, paper.bibtex);
-
+        const itemsHtml = (group.papers || [])
+          .map((pub) => {
             const primaryUrl =
-              paper.links &&
-              (paper.links.project || paper.links.paper || paper.links.doi || paper.links.code);
-
+              pub.links && (pub.links.project || pub.links.paper || pub.links.code);
             const titleHtml = primaryUrl
-              ? `<a href="${escapeHtml(primaryUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(paper.title)}</a>`
-              : escapeHtml(paper.title);
+              ? `<a href="${escapeHtml(primaryUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(pub.title)}</a>`
+              : escapeHtml(pub.title);
 
-            const venueCls = paper.isPreprint ? "pub-venue is-preprint" : "pub-venue";
-            const oralHtml = paper.highlight
-              ? `<span class="pub-oral">${escapeHtml(paper.highlight)}</span>`
+            const thumbHtml = pub.teaser
+              ? `<div class="pub-thumb"><img src="${escapeHtml(pub.teaser)}" alt="${escapeHtml(pub.title)}" loading="lazy" /></div>`
               : "";
 
-            const linksHtml = Object.entries(paper.links || {})
+            const oralHtml = pub.highlight
+              ? `<span class="pub-oral">(${escapeHtml(pub.highlight)})</span>`
+              : "";
+
+            const linksHtml = Object.entries(pub.links || {})
               .filter(([, url]) => Boolean(url))
               .map(
-                ([key, url]) =>
-                  `<a class="pub-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(LINK_LABELS[key] || key)} &#8599;</a>`
+                ([k, url]) =>
+                  `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">[${escapeHtml(LINK_LABELS[k] || k)}]</a>`
               )
               .join("");
 
-            const bibBtn = paper.bibtex
-              ? `<button type="button" class="pub-bib-btn" data-bib-id="${escapeHtml(paper.id)}">BibTeX</button>`
+            const bibBtn = pub.bibtex
+              ? `<button type="button" class="bib-toggle" data-bib="${escapeHtml(pub.id)}">[BibTeX]</button>`
               : "";
 
-            const hasTeaser = Boolean(paper.teaser);
-            const teaserHtml = hasTeaser
-              ? `<div class="pub-teaser"><img src="${escapeHtml(paper.teaser)}" alt="${escapeHtml(paper.title)}" loading="lazy" /></div>`
+            const bibBox = pub.bibtex
+              ? `<div class="bib-box" id="bib-${escapeHtml(pub.id)}" hidden>
+                   <button type="button" class="bib-copy" data-copy="${escapeHtml(pub.id)}">Copy</button>
+                   <pre>${escapeHtml(pub.bibtex)}</pre>
+                 </div>`
               : "";
 
             return `
-              <article class="pub-row${hasTeaser ? " has-teaser" : ""}">
-                <div class="pub-venue-rail">
-                  <span class="${venueCls}">${escapeHtml(paper.venue)}</span>
-                  ${oralHtml}
+              <article class="pub-item">
+                ${thumbHtml}
+                <div class="pub-body">
+                  <p class="pub-title">${titleHtml}</p>
+                  <p class="pub-authors">${formatAuthors(pub.authors)}</p>
+                  <p class="pub-venue-line">
+                    <span class="pub-venue">${escapeHtml(pub.venue)}</span>${oralHtml}
+                    <span class="pub-links">${linksHtml}${bibBtn}</span>
+                  </p>
+                  ${pub.summary ? `<p class="pub-summary">${escapeHtml(pub.summary)}</p>` : ""}
+                  ${bibBox}
                 </div>
-                <div class="pub-main">
-                  <h4 class="pub-title">${titleHtml}</h4>
-                  <p class="pub-authors">${formatAuthors(paper.authors)}</p>
-                  ${paper.takeaway ? `<p class="pub-takeaway">${escapeHtml(paper.takeaway)}</p>` : ""}
-                  <div class="pub-links">
-                    ${linksHtml}
-                    ${bibBtn}
-                  </div>
-                </div>
-                ${teaserHtml}
               </article>`;
           })
           .join("");
 
         return `
           <div class="pub-group">
-            <div class="pub-group-head">
-              <h3 class="pub-group-title">${escapeHtml(group.title)}</h3>
-              <span class="pub-group-count">${papers.length} selected</span>
-            </div>
-            <div class="pub-list">${rowsHtml}</div>
+            <h3 class="pub-group-title">${escapeHtml(group.title)}</h3>
+            <div class="pub-list">${itemsHtml}</div>
           </div>`;
       })
       .join("");
 
-    // Graceful teaser error fallback: collapse column cleanly if an image fails to load.
-    container.querySelectorAll(".pub-teaser img").forEach((img) => {
+    // Hide thumbnail container cleanly if image fails to load
+    container.querySelectorAll(".pub-thumb img").forEach((img) => {
       img.addEventListener("error", () => {
-        const teaser = img.closest(".pub-teaser");
-        const row = img.closest(".pub-row");
-        if (teaser) teaser.remove();
-        if (row) row.classList.remove("has-teaser");
+        const box = img.closest(".pub-thumb");
+        if (box) box.remove();
       });
     });
 
-    // Lightweight one-click BibTeX copy (no bulky modal/accordion).
-    container.querySelectorAll(".pub-bib-btn").forEach((btn) => {
+    // Toggle BibTeX box
+    container.querySelectorAll(".bib-toggle").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const box = document.getElementById(`bib-${btn.getAttribute("data-bib")}`);
+        if (box) box.hidden = !box.hidden;
+      });
+    });
+
+    // Copy BibTeX
+    container.querySelectorAll(".bib-copy").forEach((btn) => {
       btn.addEventListener("click", async () => {
-        const id = btn.getAttribute("data-bib-id");
-        const bib = bibMap.get(id);
-        if (!bib) return;
+        const box = document.getElementById(`bib-${btn.getAttribute("data-copy")}`);
+        const pre = box && box.querySelector("pre");
+        if (!pre) return;
         try {
-          await navigator.clipboard.writeText(bib);
-          btn.textContent = "Copied ✓";
-          btn.classList.add("is-copied");
+          await navigator.clipboard.writeText(pre.textContent);
+          btn.textContent = "Copied";
           setTimeout(() => {
-            btn.textContent = "BibTeX";
-            btn.classList.remove("is-copied");
-          }, 1600);
-        } catch (err) {
-          window.prompt("Copy BibTeX citation:", bib);
+            btn.textContent = "Copy";
+          }, 1500);
+        } catch (e) {
+          btn.textContent = "Failed";
+          setTimeout(() => {
+            btn.textContent = "Copy";
+          }, 1500);
         }
       });
     });
   }
 
   function renderEducation() {
-    const ledger = document.getElementById("education-ledger");
-    ledger.innerHTML = (data.education || [])
+    const listEl = document.getElementById("edu-list");
+    listEl.innerHTML = (data.education || [])
       .map((edu) => {
-        const locHtml = edu.location
-          ? `<span class="ledger-rail-sub">${escapeHtml(edu.location)}</span>`
-          : "";
-        const degreesHtml = (edu.degrees || [])
-          .map((d) => {
-            const detail = d.detail ? ` &middot; ${escapeHtml(d.detail)}` : "";
-            return `<li><strong>${escapeHtml(d.degree)}</strong>, ${escapeHtml(d.year)}${detail}</li>`;
-          })
-          .join("");
-
+        const detail = edu.detail ? `, ${escapeHtml(edu.detail)}` : "";
         return `
-          <article class="ledger-row">
-            <div class="ledger-rail">${escapeHtml(edu.period)}${locHtml}</div>
-            <div class="ledger-main">
-              <h3 class="ledger-org">${escapeHtml(edu.institution)}</h3>
-              <ul class="degree-list">${degreesHtml}</ul>
-            </div>
-          </article>`;
+          <li class="edu-item">
+            <span class="edu-year">${escapeHtml(edu.year)}</span>
+            <span class="edu-detail"><strong>${escapeHtml(edu.degree)}</strong>, ${escapeHtml(edu.school)}${detail}</span>
+          </li>`;
       })
       .join("");
   }
@@ -294,26 +251,13 @@
     const f = data.footer || {};
     const year = new Date().getFullYear();
     document.getElementById("footer-copy").textContent =
-      `© ${year} ${f.owner || data.profile.name} · Updated ${f.updated || ""}`;
+      `© ${year} ${f.owner || data.profile.name} · Last updated ${f.updated || ""}`;
   }
 
-  function setupThemeToggle() {
-    const btn = document.getElementById("theme-toggle");
-    if (!btn) return;
-    btn.addEventListener("click", () => {
-      const current = document.documentElement.getAttribute("data-theme") || "light";
-      const next = current === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      try {
-        localStorage.setItem("theme", next);
-      } catch (e) {}
-    });
-  }
-
-  renderHero();
+  renderProfile();
+  renderNews();
   renderExperience();
   renderPublications();
   renderEducation();
   renderFooter();
-  setupThemeToggle();
 })();

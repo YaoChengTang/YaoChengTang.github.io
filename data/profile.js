@@ -1,93 +1,87 @@
 /**
- * Single source of truth for Chengtang Yao's personal academic homepage.
+ * Structured data for Chengtang Yao's personal academic homepage.
  *
- * Design principle:
- * - Zero placeholder scars: optional fields (portrait, internship
- *   dates/details, paper teasers) automatically appear when populated and omit
- *   cleanly when left empty.
- * - Pure JS object so index.html works identically via file://, local HTTP,
- *   or GitHub Pages with zero build step.
+ * Edit this file to update bio, news, experience, internships, publications,
+ * portrait photo, or paper thumbnails. No build step required.
  */
 window.SITE_DATA = {
   profile: {
     name: "Chengtang Yao",
-    role: "Researcher · Microsoft Research Asia (MSRA)",
+    affiliation: "Researcher, Microsoft Research Asia (MSRA)",
     authorMatchName: "Chengtang Yao",
-    // Set to e.g. "assets/img/avatar.jpg" when ready; when empty, a subtle spatial-geometry motif renders cleanly.
-    portrait: "",
-    portraitCaption: "",
-    thesis:
-      "I work on <strong>3D vision</strong>, <strong>spatial intelligence</strong>, and <strong>embodied AI</strong> — connecting geometric scene perception with generalizable robotic manipulation.",
-    bio: [
-      "I am currently a Researcher at Microsoft Research Asia (MSRA). Prior to joining MSRA, I received my Ph.D. from the Beijing Institute of Technology (BIT) in 2025, advised by Prof. Yunde Jia, where I also earned my B.Eng. (2018) and M.Eng. (2021) degrees.",
-      "During my Ph.D., I gained extensive industry research experience in 3D object detection and end-to-end autonomous driving through research internships at NIO, DeepRoute.ai, and Horizon Robotics."
-    ],
+    // Optional: set to e.g. "assets/img/avatar.jpg" once you add a photo.
+    photo: "",
     links: [
-      {
-        label: "Google Scholar",
-        url: "https://scholar.google.com/citations?user=6qLtVZIAAAAJ"
-      },
-      {
-        label: "GitHub",
-        url: "https://github.com/YaoChengTang"
-      },
-      {
-        label: "Hugging Face",
-        url: "https://huggingface.co/AdamYao"
-      },
-      {
-        label: "Email",
-        url: "mailto:yao.c.t.adam@gmail.com"
-      }
+      { label: "Email: yao.c.t.adam [at] gmail.com", url: "mailto:yao.c.t.adam@gmail.com" },
+      { label: "Google Scholar", url: "https://scholar.google.com/citations?user=6qLtVZIAAAAJ" },
+      { label: "GitHub", url: "https://github.com/YaoChengTang" },
+      { label: "Hugging Face", url: "https://huggingface.co/AdamYao" }
+    ],
+    bio: [
+      "I am currently a Researcher at <strong>Microsoft Research Asia (MSRA)</strong>, focusing on <strong>3D vision</strong>, <strong>spatial intelligence</strong>, and <strong>embodied AI</strong>.",
+      "Prior to joining MSRA, I received my Ph.D. from the <strong>Beijing Institute of Technology (BIT)</strong> in 2025, advised by Prof. Yunde Jia. I also earned my B.Eng. and M.Eng. degrees from BIT in 2018 and 2021, respectively.",
+      "During my Ph.D., I gained extensive industry research experience in 3D object detection and end-to-end autonomous driving through research internships at <strong>NIO</strong>, <strong>DeepRoute.ai</strong>, and <strong>Horizon Robotics</strong>."
     ]
   },
 
-  // 01 / Research & Industry Experience
+  news: [
+    {
+      date: "[2026.11]",
+      html: "Released <strong>CogACT2</strong>: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation (<a href=\"https://arxiv.org/abs/2611.37948\" target=\"_blank\" rel=\"noopener noreferrer\">arXiv</a>, <a href=\"https://microsoft.github.io/CogACT2\" target=\"_blank\" rel=\"noopener noreferrer\">Project</a>)."
+    },
+    {
+      date: "[2026.07]",
+      html: "Released <strong>MoGe-3</strong> for fine-detail monocular geometry estimation (<a href=\"https://arxiv.org/abs/2607.17967\" target=\"_blank\" rel=\"noopener noreferrer\">arXiv</a>)."
+    },
+    {
+      date: "[2026.05]",
+      html: "<strong>VITRA</strong> (Scalable VLA Model Pretraining with Real-Life Human Activity Videos) appeared at <strong>ICRA 2026</strong> (<a href=\"https://microsoft.github.io/VITRA/\" target=\"_blank\" rel=\"noopener noreferrer\">Project</a>)."
+    },
+    {
+      date: "[2025.10]",
+      html: "One paper presented as an <strong>ICCV 2025 Oral</strong> (Monocular Priors for Generalized Stereo Matching) and one paper accepted to <strong>NeurIPS 2025</strong> (3D Visual Illusion Depth Estimation)."
+    }
+  ],
+
   experience: [
     {
       period: "Present",
-      location: "Beijing",
       organization: "Microsoft Research Asia (MSRA)",
       role: "Researcher",
-      summary:
-        "Conducting research on 3D vision, spatial intelligence, and embodied AI, spanning Vision-Language-Action (VLA) foundation models for robotic manipulation and fine-detail monocular 3D geometry estimation.",
-      highlights: [
-        "Embodied AI & VLA Pretraining: scaling generalizable robotic manipulation policies from robot trajectories and human activity videos (CogACT2, VITRA).",
-        "3D Vision & Spatial Intelligence: advancing fine-detail monocular geometry and metric depth estimation (MoGe-3)."
+      description:
+        "Research on 3D vision, spatial intelligence, and embodied AI.",
+      bullets: [
+        "Embodied AI & Vision-Language-Action (VLA) models for generalizable robotic manipulation (CogACT2, VITRA).",
+        "3D geometry and metric depth estimation (MoGe-3)."
       ]
     },
     {
       period: "During Ph.D.",
-      location: "Industry Internships",
-      organization: "Autonomous Driving Research Internships",
+      organization: "Industry Research Internships",
       role: "Research Intern",
-      summary:
-        "Gained extensive industry research experience across leading autonomous driving teams, focusing on 3D object detection, 3D lane & depth perception, and end-to-end autonomous driving.",
-      // Optional per-company fields (`period`, `focus`, `note`) expand automatically when populated.
+      description:
+        "Industry research experience in 3D object detection, 3D lane/depth perception, and end-to-end autonomous driving.",
+      // You can add `period` or more specific project details for each company anytime.
       internships: [
         {
           organization: "NIO",
-          role: "Research Intern",
           period: "",
-          note: "3D perception and stereo / depth modeling for autonomous driving."
+          note: "3D perception and stereo/depth estimation for autonomous driving."
         },
         {
           organization: "DeepRoute.ai",
-          role: "Research Intern",
           period: "",
-          note: "3D object detection and end-to-end autonomous driving research."
+          note: "3D object detection and end-to-end autonomous driving."
         },
         {
           organization: "Horizon Robotics",
-          role: "Research Intern",
           period: "",
-          note: "3D object detection and end-to-end autonomous driving research."
+          note: "3D object detection and end-to-end autonomous driving."
         }
       ]
     }
   ],
 
-  // 02 / Selected Publications (Curated 8 representative works; full bibliography via Google Scholar)
   scholarUrl: "https://scholar.google.com/citations?user=6qLtVZIAAAAJ",
   scholarLinkLabel: "Full list on Google Scholar",
 
@@ -97,8 +91,6 @@ window.SITE_DATA = {
       papers: [
         {
           id: "cogact2-2026",
-          venue: "arXiv 2026",
-          isPreprint: true,
           title:
             "CogACT2: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation",
           authors: [
@@ -108,12 +100,13 @@ window.SITE_DATA = {
             "Yuchen Lin", "Yizhong Zhang", "Hao Chen", "Lijun Sun", "Chenren Xu",
             "Ziqing Gu", "Xin Jin", "Baining Guo", "Jiaolong Yang"
           ],
-          takeaway:
-            "Pretraining simple, scalable VLA architectures for strong generalization across robotic manipulation tasks.",
+          venue: "arXiv preprint arXiv:2611.37948, 2026",
+          summary:
+            "Pretraining simple, scalable VLA architectures for strong and generalizable robotic manipulation.",
           teaser: "",
           links: {
-            project: "https://microsoft.github.io/CogACT2",
-            paper: "https://arxiv.org/abs/2611.37948"
+            paper: "https://arxiv.org/abs/2611.37948",
+            project: "https://microsoft.github.io/CogACT2"
           },
           bibtex: `@article{liang2026cogact2,
   title   = {CogACT2: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation},
@@ -124,7 +117,6 @@ window.SITE_DATA = {
         },
         {
           id: "vitra-2026",
-          venue: "ICRA 2026",
           title:
             "Scalable Vision-Language-Action Model Pretraining for Robotic Manipulation with Real-Life Human Activity Videos",
           authors: [
@@ -133,13 +125,13 @@ window.SITE_DATA = {
             "Yizhong Zhang", "Xi Chen", "Hao Chen", "Lily Sun", "Dong Chen",
             "Jiaolong Yang", "Baining Guo"
           ],
-          takeaway:
-            "Leveraging large-scale real-life human activity videos to pretrain transferable VLA policies.",
+          venue: "IEEE International Conference on Robotics and Automation (ICRA), 2026",
+          summary:
+            "Scalable VLA pretraining leveraging large-scale real-life human activity videos for robotic manipulation.",
           teaser: "",
           links: {
-            project: "https://microsoft.github.io/VITRA/",
             paper: "https://arxiv.org/abs/2510.21571",
-            doi: "https://doi.org/10.1109/ICRA57385.2026.11697552"
+            project: "https://microsoft.github.io/VITRA/"
           },
           bibtex: `@inproceedings{li2026vitra,
   title     = {Scalable Vision-Language-Action Model Pretraining for Robotic Manipulation with Real-Life Human Activity Videos},
@@ -155,16 +147,15 @@ window.SITE_DATA = {
       papers: [
         {
           id: "moge3-2026",
-          venue: "arXiv 2026",
-          isPreprint: true,
           title:
             "MoGe-3: Fine-Detail Monocular Geometry Estimation with Self-Guided Sparse Volumetric Refinement",
           authors: [
             "Lingyu Kong", "Ruicheng Li", "Ruicheng Wang", "Sicheng Xu",
             "Chengtang Yao", "Jianfeng Xiang", "Jiaolong Yang"
           ],
-          takeaway:
-            "High-precision monocular 3D geometry estimation via self-guided sparse volumetric refinement.",
+          venue: "arXiv preprint arXiv:2607.17967, 2026",
+          summary:
+            "Fine-detail monocular geometry estimation via self-guided sparse volumetric refinement.",
           teaser: "",
           links: {
             paper: "https://arxiv.org/abs/2607.17967"
@@ -178,15 +169,15 @@ window.SITE_DATA = {
         },
         {
           id: "monocular-priors-stereo-2025",
-          venue: "ICCV 2025",
-          highlight: "Oral",
           title:
             "Diving into the Fusion of Monocular Priors for Generalized Stereo Matching",
           authors: [
             "Chengtang Yao", "Lidong Yu", "Zhidan Liu", "Jiaxi Zeng", "Yuwei Wu", "Yunde Jia"
           ],
-          takeaway:
-            "Systematic analysis and fusion of monocular depth priors for strong zero-shot stereo matching generalization.",
+          venue: "IEEE/CVF International Conference on Computer Vision (ICCV), 2025",
+          highlight: "Oral",
+          summary:
+            "Systematic study and fusion of monocular depth priors for generalized stereo matching.",
           teaser: "",
           links: {
             paper: "https://arxiv.org/abs/2505.14414",
@@ -202,13 +193,13 @@ window.SITE_DATA = {
         },
         {
           id: "3d-visual-illusion-2025",
-          venue: "NeurIPS 2025",
           title: "3D Visual Illusion Depth Estimation",
           authors: [
             "Chengtang Yao", "Zhidan Liu", "Jiaxi Zeng", "Lidong Yu", "Yuwei Wu", "Yunde Jia"
           ],
-          takeaway:
-            "Benchmarking and addressing depth estimation failures under 3D visual illusions such as painted murals and mirrors.",
+          venue: "Advances in Neural Information Processing Systems (NeurIPS), 2025",
+          summary:
+            "Benchmarking and resolving depth estimation failures on 3D visual illusions.",
           teaser: "",
           links: {
             paper: "https://arxiv.org/abs/2505.13061",
@@ -225,16 +216,16 @@ window.SITE_DATA = {
         },
         {
           id: "sparse-3d-lane-2023",
-          venue: "ICCV 2023",
           title: "Sparse Point Guided 3D Lane Detection",
           authors: [
             "Chengtang Yao", "Lidong Yu", "Yuwei Wu", "Yunde Jia"
           ],
-          takeaway:
-            "Sparse 3D point representation for accurate monocular 3D lane detection in autonomous driving scenes.",
+          venue: "IEEE/CVF International Conference on Computer Vision (ICCV), 2023",
+          summary:
+            "Sparse 3D point representation for accurate monocular 3D lane detection.",
           teaser: "",
           links: {
-            doi: "https://doi.org/10.1109/ICCV51070.2023.00768",
+            paper: "https://doi.org/10.1109/ICCV51070.2023.00768",
             code: "https://github.com/YaoChengTang/Sparse-Point-Guided-3D-Lane-Detection"
           },
           bibtex: `@inproceedings{yao2023sparse,
@@ -246,16 +237,16 @@ window.SITE_DATA = {
         },
         {
           id: "foggystereo-2022",
-          venue: "CVPR 2022",
           title: "FoggyStereo: Stereo Matching with Fog Volume Representation",
           authors: [
             "Chengtang Yao", "Lidong Yu"
           ],
-          takeaway:
-            "Exploiting atmospheric scattering cues via a fog volume representation to improve stereo depth under adverse weather.",
+          venue: "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2022",
+          summary:
+            "Fog volume representation exploiting atmospheric scattering cues for stereo matching in foggy scenes.",
           teaser: "",
           links: {
-            doi: "https://doi.org/10.1109/CVPR52688.2022.01270",
+            paper: "https://doi.org/10.1109/CVPR52688.2022.01270",
             project: "https://yaochengtang.github.io/FoggyStereo-Stereo-Matching-with-Fog-Volume-Representation/",
             code: "https://github.com/YaoChengTang/FoggyStereo-Stereo-Matching-with-Fog-Volume-Representation"
           },
@@ -268,17 +259,16 @@ window.SITE_DATA = {
         },
         {
           id: "decnet-2021",
-          venue: "CVPR 2021",
           title: "A Decomposition Model for Stereo Matching",
           authors: [
             "Chengtang Yao", "Yunde Jia", "Huijun Di", "Pengxiang Li", "Yuwei Wu"
           ],
-          takeaway:
-            "Hierarchical cost decomposition enabling efficient high-resolution stereo matching.",
+          venue: "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2021",
+          summary:
+            "Hierarchical cost decomposition model for efficient high-resolution stereo matching.",
           teaser: "",
           links: {
             paper: "https://arxiv.org/abs/2104.07516",
-            doi: "https://doi.org/10.1109/CVPR46437.2021.00603",
             code: "https://github.com/YaoChengTang/DecNet"
           },
           bibtex: `@inproceedings{yao2021decomposition,
@@ -292,17 +282,24 @@ window.SITE_DATA = {
     }
   ],
 
-  // 03 / Education
   education: [
     {
-      period: "2018 – 2025",
-      location: "Beijing",
-      institution: "Beijing Institute of Technology (BIT)",
-      degrees: [
-        { degree: "Ph.D.", year: "2025", detail: "Advised by Prof. Yunde Jia" },
-        { degree: "M.Eng.", year: "2021", detail: "" },
-        { degree: "B.Eng.", year: "2018", detail: "" }
-      ]
+      year: "2025",
+      degree: "Ph.D.",
+      school: "Beijing Institute of Technology (BIT)",
+      detail: "Advised by Prof. Yunde Jia"
+    },
+    {
+      year: "2021",
+      degree: "M.Eng.",
+      school: "Beijing Institute of Technology (BIT)",
+      detail: ""
+    },
+    {
+      year: "2018",
+      degree: "B.Eng.",
+      school: "Beijing Institute of Technology (BIT)",
+      detail: ""
     }
   ],
 
