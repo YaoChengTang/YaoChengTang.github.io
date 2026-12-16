@@ -7,9 +7,8 @@
 window.SITE_DATA = {
   profile: {
     name: "Chengtang Yao",
-    affiliation: "Researcher, Microsoft Research Asia (MSRA)",
     authorMatchName: "Chengtang Yao",
-    // Optional: set to e.g. "assets/img/avatar.jpg" once you add a photo.
+    // Optional: set to e.g. "assets/img/avatar.jpg" once you add a portrait photo.
     photo: "",
     links: [
       { label: "Email: yao.c.t.adam [at] gmail.com", url: "mailto:yao.c.t.adam@gmail.com" },
@@ -30,8 +29,8 @@ window.SITE_DATA = {
       html: "Released <strong>CogACT2</strong>: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation (<a href=\"https://arxiv.org/abs/2611.37948\" target=\"_blank\" rel=\"noopener noreferrer\">arXiv</a>, <a href=\"https://microsoft.github.io/CogACT2\" target=\"_blank\" rel=\"noopener noreferrer\">Project</a>)."
     },
     {
-      date: "[2026.07]",
-      html: "Released <strong>MoGe-3</strong> for fine-detail monocular geometry estimation (<a href=\"https://arxiv.org/abs/2607.17967\" target=\"_blank\" rel=\"noopener noreferrer\">arXiv</a>)."
+      date: "[2026.09]",
+      html: "<strong>MoGe-3</strong> was accepted to <strong>NeurIPS 2026</strong> (<a href=\"https://qft-333.github.io/moge3page/\" target=\"_blank\" rel=\"noopener noreferrer\">Project</a>, <a href=\"https://github.com/microsoft/MoGe\" target=\"_blank\" rel=\"noopener noreferrer\">Code</a>)."
     },
     {
       date: "[2026.05]",
@@ -39,7 +38,7 @@ window.SITE_DATA = {
     },
     {
       date: "[2025.10]",
-      html: "One paper presented as an <strong>ICCV 2025 Oral</strong> (Monocular Priors for Generalized Stereo Matching) and one paper accepted to <strong>NeurIPS 2025</strong> (3D Visual Illusion Depth Estimation)."
+      html: "One paper presented as an <strong>ICCV 2025 Oral</strong> (Top 0.57%) and one paper accepted to <strong>NeurIPS 2025</strong>."
     }
   ],
 
@@ -61,7 +60,6 @@ window.SITE_DATA = {
       role: "Research Intern",
       description:
         "Industry research experience in 3D object detection, 3D lane/depth perception, and end-to-end autonomous driving.",
-      // You can add `period` or more specific project details for each company anytime.
       internships: [
         {
           organization: "NIO",
@@ -85,25 +83,28 @@ window.SITE_DATA = {
   scholarUrl: "https://scholar.google.com/citations?user=6qLtVZIAAAAJ",
   scholarLinkLabel: "Full list on Google Scholar",
 
+  // Grouped chronologically by research stage: MSRA -> Ph.D.
   publicationGroups: [
     {
-      title: "Embodied AI & Vision-Language-Action",
+      title: "Work at Microsoft Research Asia (MSRA)",
       papers: [
         {
           id: "cogact2-2026",
           title:
             "CogACT2: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation",
           authors: [
-            "Yaobo Liang", "Lin Luo", "Chengtang Yao", "Zhenhua Liu", "Xi Chen",
-            "Sicheng Xu", "Xingyuming Liu", "Qingwen Yang", "Huizhi Liang", "Lingyu Kong",
+            "Yaobo Liang*", "Lin Luo*", "Chengtang Yao*", "Zhenhua Liu*", "Xi Chen*", "Sicheng Xu*",
+            "Xingyuming Liu", "Qingwen Yang", "Huizhi Liang", "Lingyu Kong",
             "Zili Lin", "Huanshuo Dong", "Zhiyan Zhang", "Qixiu Li", "ZhiYuan Feng",
             "Yuchen Lin", "Yizhong Zhang", "Hao Chen", "Lijun Sun", "Chenren Xu",
             "Ziqing Gu", "Xin Jin", "Baining Guo", "Jiaolong Yang"
           ],
-          venue: "arXiv preprint arXiv:2611.37948, 2026",
+          note: "* Core Contributor",
+          venue: "arXiv 2026",
+          isPreprint: true,
           summary:
             "Pretraining simple, scalable VLA architectures for strong and generalizable robotic manipulation.",
-          teaser: "",
+          teaser: "assets/img/pubs/cogact2.jpg",
           links: {
             paper: "https://arxiv.org/abs/2611.37948",
             project: "https://microsoft.github.io/CogACT2"
@@ -116,6 +117,30 @@ window.SITE_DATA = {
 }`
         },
         {
+          id: "moge3-2026",
+          title:
+            "MoGe-3: Fine-Detail Monocular Geometry Estimation with Self-Guided Sparse Volumetric Refinement",
+          authors: [
+            "Lingyu Kong", "Ruicheng Li", "Ruicheng Wang", "Sicheng Xu",
+            "Chengtang Yao", "Jianfeng Xiang", "Jiaolong Yang"
+          ],
+          venue: "NeurIPS 2026",
+          summary:
+            "Fine-detail monocular geometry estimation via self-guided sparse volumetric refinement.",
+          teaser: "assets/img/pubs/moge3.jpg",
+          links: {
+            paper: "https://arxiv.org/abs/2607.17967",
+            project: "https://qft-333.github.io/moge3page/",
+            code: "https://github.com/microsoft/MoGe"
+          },
+          bibtex: `@inproceedings{kong2026moge3,
+  title     = {MoGe-3: Fine-Detail Monocular Geometry Estimation with Self-Guided Sparse Volumetric Refinement},
+  author    = {Kong, Lingyu and Li, Ruicheng and Wang, Ruicheng and Xu, Sicheng and Yao, Chengtang and Xiang, Jianfeng and Yang, Jiaolong},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2026}
+}`
+        },
+        {
           id: "vitra-2026",
           title:
             "Scalable Vision-Language-Action Model Pretraining for Robotic Manipulation with Real-Life Human Activity Videos",
@@ -125,10 +150,10 @@ window.SITE_DATA = {
             "Yizhong Zhang", "Xi Chen", "Hao Chen", "Lily Sun", "Dong Chen",
             "Jiaolong Yang", "Baining Guo"
           ],
-          venue: "IEEE International Conference on Robotics and Automation (ICRA), 2026",
+          venue: "ICRA 2026",
           summary:
             "Scalable VLA pretraining leveraging large-scale real-life human activity videos for robotic manipulation.",
-          teaser: "",
+          teaser: "assets/img/pubs/vitra.jpg",
           links: {
             paper: "https://arxiv.org/abs/2510.21571",
             project: "https://microsoft.github.io/VITRA/"
@@ -143,30 +168,8 @@ window.SITE_DATA = {
       ]
     },
     {
-      title: "3D Vision, Geometry & Perception",
+      title: "Work during Ph.D. at BIT",
       papers: [
-        {
-          id: "moge3-2026",
-          title:
-            "MoGe-3: Fine-Detail Monocular Geometry Estimation with Self-Guided Sparse Volumetric Refinement",
-          authors: [
-            "Lingyu Kong", "Ruicheng Li", "Ruicheng Wang", "Sicheng Xu",
-            "Chengtang Yao", "Jianfeng Xiang", "Jiaolong Yang"
-          ],
-          venue: "arXiv preprint arXiv:2607.17967, 2026",
-          summary:
-            "Fine-detail monocular geometry estimation via self-guided sparse volumetric refinement.",
-          teaser: "",
-          links: {
-            paper: "https://arxiv.org/abs/2607.17967"
-          },
-          bibtex: `@article{kong2026moge3,
-  title   = {MoGe-3: Fine-Detail Monocular Geometry Estimation with Self-Guided Sparse Volumetric Refinement},
-  author  = {Kong, Lingyu and Li, Ruicheng and Wang, Ruicheng and Xu, Sicheng and Yao, Chengtang and Xiang, Jianfeng and Yang, Jiaolong},
-  journal = {arXiv preprint arXiv:2607.17967},
-  year    = {2026}
-}`
-        },
         {
           id: "monocular-priors-stereo-2025",
           title:
@@ -174,11 +177,11 @@ window.SITE_DATA = {
           authors: [
             "Chengtang Yao", "Lidong Yu", "Zhidan Liu", "Jiaxi Zeng", "Yuwei Wu", "Yunde Jia"
           ],
-          venue: "IEEE/CVF International Conference on Computer Vision (ICCV), 2025",
-          highlight: "Oral",
+          venue: "ICCV 2025",
+          highlight: "Oral, Top 0.57%",
           summary:
             "Systematic study and fusion of monocular depth priors for generalized stereo matching.",
-          teaser: "",
+          teaser: "assets/img/pubs/monocular_priors_stereo.jpg",
           links: {
             paper: "https://arxiv.org/abs/2505.14414",
             code: "https://github.com/YaoChengTang/Diving-into-the-Fusion-of-Monocular-Priors-for-Generalized-Stereo-Matching",
@@ -197,10 +200,10 @@ window.SITE_DATA = {
           authors: [
             "Chengtang Yao", "Zhidan Liu", "Jiaxi Zeng", "Lidong Yu", "Yuwei Wu", "Yunde Jia"
           ],
-          venue: "Advances in Neural Information Processing Systems (NeurIPS), 2025",
+          venue: "NeurIPS 2025",
           summary:
             "Benchmarking and resolving depth estimation failures on 3D visual illusions.",
-          teaser: "",
+          teaser: "assets/img/pubs/visual_illusion.jpg",
           links: {
             paper: "https://arxiv.org/abs/2505.13061",
             code: "https://github.com/YaoChengTang/3D-Visual-Illusion-Depth-Estimation",
@@ -220,10 +223,10 @@ window.SITE_DATA = {
           authors: [
             "Chengtang Yao", "Lidong Yu", "Yuwei Wu", "Yunde Jia"
           ],
-          venue: "IEEE/CVF International Conference on Computer Vision (ICCV), 2023",
+          venue: "ICCV 2023",
           summary:
             "Sparse 3D point representation for accurate monocular 3D lane detection.",
-          teaser: "",
+          teaser: "assets/img/pubs/sparse_3d_lane.jpg",
           links: {
             paper: "https://doi.org/10.1109/ICCV51070.2023.00768",
             code: "https://github.com/YaoChengTang/Sparse-Point-Guided-3D-Lane-Detection"
@@ -241,10 +244,10 @@ window.SITE_DATA = {
           authors: [
             "Chengtang Yao", "Lidong Yu"
           ],
-          venue: "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2022",
+          venue: "CVPR 2022",
           summary:
             "Fog volume representation exploiting atmospheric scattering cues for stereo matching in foggy scenes.",
-          teaser: "",
+          teaser: "assets/img/pubs/foggystereo.jpg",
           links: {
             paper: "https://doi.org/10.1109/CVPR52688.2022.01270",
             project: "https://yaochengtang.github.io/FoggyStereo-Stereo-Matching-with-Fog-Volume-Representation/",
@@ -263,10 +266,10 @@ window.SITE_DATA = {
           authors: [
             "Chengtang Yao", "Yunde Jia", "Huijun Di", "Pengxiang Li", "Yuwei Wu"
           ],
-          venue: "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2021",
+          venue: "CVPR 2021",
           summary:
             "Hierarchical cost decomposition model for efficient high-resolution stereo matching.",
-          teaser: "",
+          teaser: "assets/img/pubs/decnet.jpg",
           links: {
             paper: "https://arxiv.org/abs/2104.07516",
             code: "https://github.com/YaoChengTang/DecNet"
@@ -279,27 +282,6 @@ window.SITE_DATA = {
 }`
         }
       ]
-    }
-  ],
-
-  education: [
-    {
-      year: "2025",
-      degree: "Ph.D.",
-      school: "Beijing Institute of Technology (BIT)",
-      detail: "Advised by Prof. Yunde Jia"
-    },
-    {
-      year: "2021",
-      degree: "M.Eng.",
-      school: "Beijing Institute of Technology (BIT)",
-      detail: ""
-    },
-    {
-      year: "2018",
-      degree: "B.Eng.",
-      school: "Beijing Institute of Technology (BIT)",
-      detail: ""
     }
   ],
 

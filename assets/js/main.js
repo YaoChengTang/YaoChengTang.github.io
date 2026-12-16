@@ -22,11 +22,16 @@
       .replace(/'/g, "&#39;");
   }
 
+  function isMe(authorName) {
+    const target = (data.profile.authorMatchName || "").trim().toLowerCase();
+    const cleaned = String(authorName || "").replace(/[*†‡⋆+]+$/g, "").trim().toLowerCase();
+    return cleaned === target;
+  }
+
   function renderProfile() {
     const p = data.profile;
     document.title = `${p.name}'s Homepage`;
     document.getElementById("profile-name").textContent = p.name;
-    document.getElementById("profile-affil").textContent = p.affiliation || "";
 
     const linksEl = document.getElementById("profile-links");
     linksEl.innerHTML = (p.links || [])
@@ -104,23 +109,16 @@
   }
 
   function formatAuthors(authors) {
-    const target = (data.profile.authorMatchName || "").toLowerCase();
     const list = authors || [];
+    const renderOne = (name) =>
+      isMe(name) ? `<strong class="me">${escapeHtml(name)}</strong>` : escapeHtml(name);
+
     if (list.length > 10) {
-      const idx = list.findIndex((a) => a.toLowerCase() === target);
+      const idx = list.findIndex((a) => isMe(a));
       const head = list.slice(0, Math.max(6, idx + 1));
-      const rendered = head
-        .map((n) =>
-          n.toLowerCase() === target ? `<span class="me">${escapeHtml(n)}</span>` : escapeHtml(n)
-        )
-        .join(", ");
-      return `${rendered}, et al.`;
+      return `${head.map(renderOne).join(", ")}, et al.`;
     }
-    return list
-      .map((n) =>
-        n.toLowerCase() === target ? `<span class="me">${escapeHtml(n)}</span>` : escapeHtml(n)
-      )
-      .join(", ");
+    return list.map(renderOne).join(", ");
   }
 
   function renderPublications() {
@@ -143,10 +141,12 @@
               ? `<a href="${escapeHtml(primaryUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(pub.title)}</a>`
               : escapeHtml(pub.title);
 
-            const thumbHtml = pub.teaser
+            const hasThumb = Boolean(pub.teaser);
+            const thumbHtml = hasThumb
               ? `<div class="pub-thumb"><img src="${escapeHtml(pub.teaser)}" alt="${escapeHtml(pub.title)}" loading="lazy" /></div>`
               : "";
 
+            const venueCls = pub.isPreprint ? "pub-venue is-preprint" : "pub-venue";
             const oralHtml = pub.highlight
               ? `<span class="pub-oral">(${escapeHtml(pub.highlight)})</span>`
               : "";
@@ -170,17 +170,20 @@
                  </div>`
               : "";
 
+            const noteHtml = pub.note ? `<p class="pub-note">${escapeHtml(pub.note)}</p>` : "";
+
             return `
-              <article class="pub-item">
+              <article class="pub-item${hasThumb ? "" : " no-thumb"}">
                 ${thumbHtml}
                 <div class="pub-body">
                   <p class="pub-title">${titleHtml}</p>
                   <p class="pub-authors">${formatAuthors(pub.authors)}</p>
                   <p class="pub-venue-line">
-                    <span class="pub-venue">${escapeHtml(pub.venue)}</span>${oralHtml}
+                    <strong class="${venueCls}">${escapeHtml(pub.venue)}</strong>${oralHtml}
                     <span class="pub-links">${linksHtml}${bibBtn}</span>
                   </p>
                   ${pub.summary ? `<p class="pub-summary">${escapeHtml(pub.summary)}</p>` : ""}
+                  ${noteHtml}
                   ${bibBox}
                 </div>
               </article>`;
@@ -195,11 +198,13 @@
       })
       .join("");
 
-    // Hide thumbnail container cleanly if image fails to load
+    // Cleanly remove thumb slot if an image fails to load
     container.querySelectorAll(".pub-thumb img").forEach((img) => {
       img.addEventListener("error", () => {
         const box = img.closest(".pub-thumb");
+        const item = img.closest(".pub-item");
         if (box) box.remove();
+        if (item) item.classList.add("no-thumb");
       });
     });
 
@@ -233,20 +238,6 @@
     });
   }
 
-  function renderEducation() {
-    const listEl = document.getElementById("edu-list");
-    listEl.innerHTML = (data.education || [])
-      .map((edu) => {
-        const detail = edu.detail ? `, ${escapeHtml(edu.detail)}` : "";
-        return `
-          <li class="edu-item">
-            <span class="edu-year">${escapeHtml(edu.year)}</span>
-            <span class="edu-detail"><strong>${escapeHtml(edu.degree)}</strong>, ${escapeHtml(edu.school)}${detail}</span>
-          </li>`;
-      })
-      .join("");
-  }
-
   function renderFooter() {
     const f = data.footer || {};
     const year = new Date().getFullYear();
@@ -258,6 +249,5 @@
   renderNews();
   renderExperience();
   renderPublications();
-  renderEducation();
   renderFooter();
 })();
