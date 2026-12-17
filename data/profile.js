@@ -66,19 +66,19 @@ window.SITE_DATA = {
         "Industry research experience in 3D object detection, 3D lane/depth perception, and end-to-end autonomous driving.",
       internships: [
         {
-          organization: "NIO",
-          period: "",
-          note: "3D perception and stereo/depth estimation for autonomous driving."
+          organization: "Horizon Robotics",
+          period: "2023.08 – 2024.03",
+          note: "General object detection and binocular depth estimation."
         },
         {
           organization: "DeepRoute.ai",
-          period: "",
-          note: "3D object detection and end-to-end autonomous driving."
+          period: "2022.03 – 2023.07",
+          note: "Occupancy object detection, autoregressive lane detection, imitation learning for end-to-end autonomous driving, and RL-based trajectory generation."
         },
         {
-          organization: "Horizon Robotics",
-          period: "",
-          note: "3D object detection and end-to-end autonomous driving."
+          organization: "NIO",
+          period: "2021.07 – 2022.03",
+          note: "3D perception and stereo/depth estimation for autonomous driving."
         }
       ]
     }
