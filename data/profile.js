@@ -127,6 +127,7 @@ window.SITE_DATA = {
             "Hakyeong Kim", "Ruicheng Wang", "Chengtang Yao", "Jiaolong Yang", "Min H. Kim"
           ],
           venue: "CVPR 2026",
+          video: "assets/img/pubs/dtof_depth.mp4",
           teaser: "assets/img/pubs/dtof_depth.jpg",
           links: {
             paper: "https://arxiv.org/abs/2608.04737",
@@ -145,9 +146,10 @@ window.SITE_DATA = {
           title:
             "Continue or Replan? Bernoulli-Continuation Policy Learning for Adaptive Horizon Execution",
           authors: [
-            "Weichen Xu", "Zhenhua Liu", "Lin Luo", "Yaobo Liang", "Chengtang Yao",
+            "Weichen Xu*", "Zhenhua Liu*", "Lin Luo", "Yaobo Liang", "Chengtang Yao",
             "Qingyu Mei", "Jian Cao", "Xixin Cao", "Xing Zhang", "Jiaolong Yang", "Baining Guo"
           ],
+          note: "* Equal contribution",
           venue: "arXiv 2026",
           isPreprint: true,
           video: "assets/img/pubs/bcp.mp4",
@@ -168,9 +170,10 @@ window.SITE_DATA = {
           title:
             "MoGe-3: Fine-Detail Monocular Geometry Estimation with Self-Guided Sparse Volumetric Refinement",
           authors: [
-            "Lingyu Kong", "Ruicheng Li", "Ruicheng Wang", "Sicheng Xu",
+            "Lingyu Kong*", "Ruicheng Li*", "Ruicheng Wang*", "Sicheng Xu",
             "Chengtang Yao", "Jianfeng Xiang", "Jiaolong Yang"
           ],
+          note: "* Equal contribution",
           venue: "NeurIPS 2026",
           teaser: "assets/img/pubs/moge3.jpg",
           links: {
@@ -190,11 +193,12 @@ window.SITE_DATA = {
           title:
             "Scalable Vision-Language-Action Model Pretraining for Robotic Manipulation with Real-Life Human Activity Videos",
           authors: [
-            "Qixiu Li", "Yu Deng", "Yaobo Liang", "Lin Luo", "Lei Zhou",
+            "Qixiu Li*", "Yu Deng*", "Yaobo Liang*", "Lin Luo*", "Lei Zhou",
             "Chengtang Yao", "Lingqi Zeng", "Zhiyuan Feng", "Huizhi Liang", "Sicheng Xu",
             "Yizhong Zhang", "Xi Chen", "Hao Chen", "Lily Sun", "Dong Chen",
             "Jiaolong Yang", "Baining Guo"
           ],
+          note: "* Equal contribution",
           venue: "ICRA 2026",
           video: "assets/img/pubs/vitra.mp4",
           teaser: "assets/img/pubs/vitra.jpg",
@@ -242,8 +246,9 @@ window.SITE_DATA = {
           id: "3d-visual-illusion-2025",
           title: "3D Visual Illusion Depth Estimation",
           authors: [
-            "Chengtang Yao", "Zhidan Liu", "Jiaxi Zeng", "Lidong Yu", "Yuwei Wu", "Yunde Jia"
+            "Chengtang Yao*", "Zhidan Liu*", "Jiaxi Zeng", "Lidong Yu", "Yuwei Wu", "Yunde Jia"
           ],
+          note: "* Equal contribution",
           venue: "NeurIPS 2025",
           teaser: "assets/img/pubs/visual_illusion.jpg",
           links: {
@@ -262,8 +267,9 @@ window.SITE_DATA = {
           id: "transparent-stereo-2025",
           title: "Multi-Label Stereo Matching for Transparent Scene Depth Estimation",
           authors: [
-            "Zhidan Liu", "Chengtang Yao", "Jiaxi Zeng", "Yuwei Wu", "Yunde Jia"
+            "Zhidan Liu*", "Chengtang Yao*", "Jiaxi Zeng", "Yuwei Wu", "Yunde Jia"
           ],
+          note: "* Equal contribution",
           venue: "arXiv 2025",
           isPreprint: true,
           teaser: "assets/img/pubs/transparent_stereo.jpg",
@@ -321,8 +327,9 @@ window.SITE_DATA = {
           id: "pcv-stereo-2023",
           title: "Parameterized Cost Volume for Stereo Matching",
           authors: [
-            "Jiaxi Zeng", "Chengtang Yao", "Lidong Yu", "Yuwei Wu", "Yunde Jia"
+            "Jiaxi Zeng*", "Chengtang Yao*", "Lidong Yu", "Yuwei Wu", "Yunde Jia"
           ],
+          note: "* Equal contribution",
           venue: "ICCV 2023",
           teaser: "assets/img/pubs/pcv_stereo.jpg",
           links: {
