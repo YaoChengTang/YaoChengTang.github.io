@@ -9,7 +9,7 @@ window.SITE_DATA = {
     name: "Chengtang Yao",
     authorMatchName: "Chengtang Yao",
     // Optional: set to e.g. "assets/img/avatar.jpg" once you add a portrait photo.
-    photo: "",
+    photo: "assets/img/me.jpg",
     links: [
       { label: "Email: yao.c.t.adam [at] gmail.com", url: "mailto:yao.c.t.adam@gmail.com" },
       { label: "Google Scholar", url: "https://scholar.google.com/citations?user=6qLtVZIAAAAJ" },
@@ -334,45 +334,6 @@ window.SITE_DATA = {
   author    = {Zeng, Jiaxi and Yao, Chengtang and Yu, Lidong and Wu, Yuwei and Jia, Yunde},
   booktitle = {IEEE/CVF International Conference on Computer Vision (ICCV)},
   year      = {2023}
-}`
-        },
-        {
-          id: "foggystereo-2022",
-          title: "FoggyStereo: Stereo Matching with Fog Volume Representation",
-          authors: [
-            "Chengtang Yao", "Lidong Yu"
-          ],
-          venue: "CVPR 2022",
-          teaser: "assets/img/pubs/foggystereo.jpg",
-          links: {
-            paper: "https://doi.org/10.1109/CVPR52688.2022.01270",
-            project: "https://yaochengtang.github.io/FoggyStereo-Stereo-Matching-with-Fog-Volume-Representation/",
-            code: "https://github.com/YaoChengTang/FoggyStereo-Stereo-Matching-with-Fog-Volume-Representation"
-          },
-          bibtex: `@inproceedings{yao2022foggystereo,
-  title     = {FoggyStereo: Stereo Matching with Fog Volume Representation},
-  author    = {Yao, Chengtang and Yu, Lidong},
-  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
-  year      = {2022}
-}`
-        },
-        {
-          id: "decnet-2021",
-          title: "A Decomposition Model for Stereo Matching",
-          authors: [
-            "Chengtang Yao", "Yunde Jia", "Huijun Di", "Pengxiang Li", "Yuwei Wu"
-          ],
-          venue: "CVPR 2021",
-          teaser: "assets/img/pubs/decnet.jpg",
-          links: {
-            paper: "https://arxiv.org/abs/2104.07516",
-            code: "https://github.com/YaoChengTang/DecNet"
-          },
-          bibtex: `@inproceedings{yao2021decomposition,
-  title     = {A Decomposition Model for Stereo Matching},
-  author    = {Yao, Chengtang and Jia, Yunde and Di, Huijun and Li, Pengxiang and Wu, Yuwei},
-  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
-  year      = {2021}
 }`
         }
       ]
