@@ -73,7 +73,7 @@ window.SITE_DATA = {
         {
           organization: "DeepRoute.ai",
           period: "2022.03 – 2023.07",
-          note: "Occupancy object detection, autoregressive lane detection, imitation learning for end-to-end autonomous driving, and RL-based trajectory generation."
+          note: "Occupancy object detection, autoregressive lane detection, imitation learning for end-to-end autonomous driving, RL-based trajectory generation, and closed-loop evaluation."
         },
         {
           organization: "NIO",
@@ -218,7 +218,7 @@ window.SITE_DATA = {
       ]
     },
     {
-      title: "Work during Ph.D. at BIT",
+      title: "Selected Work during Ph.D.",
       papers: [
         {
           id: "monocular-priors-stereo-2025",
