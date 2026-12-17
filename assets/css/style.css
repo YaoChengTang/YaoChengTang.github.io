@@ -94,7 +94,7 @@ a:focus {
 }
 
 .profile-photo {
-  flex: 0 0 185px;
+  flex: 0 0 172px;
 }
 
 .profile-photo[hidden] {
@@ -103,7 +103,7 @@ a:focus {
 
 .profile-photo img {
   display: block;
-  width: 185px;
+  width: 172px;
   height: auto;
   border-radius: 6px;
   border: 1px solid var(--border);
