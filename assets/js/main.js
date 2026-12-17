@@ -90,13 +90,16 @@
                 .join("")}</ul>`
             : "";
 
+        const roleHtml = exp.role
+          ? `, <span class="exp-role">${escapeHtml(exp.role)}</span>`
+          : "";
+
         return `
           <div class="exp-item">
             <div class="exp-period">${escapeHtml(exp.period)}</div>
             <div class="exp-content">
               <div class="exp-header">
-                <span class="exp-org">${escapeHtml(exp.organization)}</span>,
-                <span class="exp-role">${escapeHtml(exp.role)}</span>
+                <span class="exp-org">${escapeHtml(exp.organization)}</span>${roleHtml}
               </div>
               ${exp.description ? `<p class="exp-desc">${escapeHtml(exp.description)}</p>` : ""}
               ${bullets}
@@ -253,16 +256,8 @@
     });
   }
 
-  function renderFooter() {
-    const f = data.footer || {};
-    const year = new Date().getFullYear();
-    document.getElementById("footer-copy").textContent =
-      `© ${year} ${f.owner || data.profile.name} · Last updated ${f.updated || ""}`;
-  }
-
   renderProfile();
   renderNews();
   renderExperience();
   renderPublications();
-  renderFooter();
 })();

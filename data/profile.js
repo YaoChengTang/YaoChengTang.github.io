@@ -42,7 +42,7 @@ window.SITE_DATA = {
     },
     {
       date: "[2025.10]",
-      html: "One paper presented as an <strong>ICCV 2025 Oral</strong> (Top 0.57%) and one paper accepted to <strong>NeurIPS 2025</strong>."
+      html: "One paper was presented as an <strong>ICCV 2025 Oral</strong> (Top 0.57%) and one paper was accepted to <strong>NeurIPS 2025</strong>."
     }
   ],
 
@@ -61,9 +61,8 @@ window.SITE_DATA = {
     {
       period: "During Ph.D.",
       organization: "Industry Research Internships",
-      role: "Research Intern",
-      description:
-        "Industry research experience in 3D object detection, 3D lane/depth perception, and end-to-end autonomous driving.",
+      role: "",
+      description: "",
       internships: [
         {
           organization: "Horizon Robotics",
@@ -73,7 +72,7 @@ window.SITE_DATA = {
         {
           organization: "DeepRoute.ai",
           period: "2022.03 – 2023.07",
-          note: "Occupancy object detection, autoregressive lane detection, imitation learning for end-to-end autonomous driving, RL-based trajectory generation, and closed-loop evaluation."
+          note: "Occupancy-based object detection, autoregressive lane detection, imitation learning for end-to-end autonomous driving, RL-based trajectory generation, and closed-loop evaluation."
         },
         {
           organization: "NIO",
@@ -99,7 +98,7 @@ window.SITE_DATA = {
           authors: [
             "Yaobo Liang*", "Lin Luo*", "Chengtang Yao*", "Zhenhua Liu*", "Xi Chen*", "Sicheng Xu*",
             "Xingyuming Liu", "Qingwen Yang", "Huizhi Liang", "Lingyu Kong",
-            "Zili Lin", "Huanshuo Dong", "Zhiyan Zhang", "Qixiu Li", "ZhiYuan Feng",
+            "Zili Lin", "Huanshuo Dong", "Zhiyan Zhang", "Qixiu Li", "Zhiyuan Feng",
             "Yuchen Lin", "Yizhong Zhang", "Hao Chen", "Lijun Sun", "Chenren Xu",
             "Ziqing Gu", "Xin Jin", "Baining Guo", "Jiaolong Yang"
           ],
@@ -345,10 +344,5 @@ window.SITE_DATA = {
         }
       ]
     }
-  ],
-
-  footer: {
-    owner: "Chengtang Yao",
-    updated: "Dec 2026"
-  }
+  ]
 };
