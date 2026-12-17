@@ -72,7 +72,7 @@ window.SITE_DATA = {
         {
           organization: "DeepRoute.ai",
           period: "2022.03 – 2023.07",
-          note: "Occupancy-based object detection, autoregressive lane detection, imitation learning for end-to-end autonomous driving, RL-based trajectory generation, and closed-loop evaluation."
+          note: "Occupancy-based object detection, lane detection (anchor-, segmentation-, query-, and autoregressive-based), imitation learning for end-to-end autonomous driving, RL-based trajectory generation, and closed-loop evaluation."
         },
         {
           organization: "NIO",
