@@ -54,7 +54,7 @@ window.SITE_DATA = {
       description:
         "Research on 3D vision, spatial intelligence, and embodied AI.",
       bullets: [
-        "Robot data processing, VLA pretraining and fine-tuning, and simulation evaluation (CogACT2, VITRA, BCP).",
+        "Robot and human data processing, VLA pretraining and fine-tuning, and simulation evaluation (CogACT2, VITRA, BCP).",
         "3D geometry and metric depth estimation (MoGe-3, dToF Depth Completion)."
       ]
     },
