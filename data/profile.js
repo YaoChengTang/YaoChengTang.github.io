@@ -17,9 +17,9 @@ window.SITE_DATA = {
       { label: "Hugging Face", url: "https://huggingface.co/AdamYao" }
     ],
     bio: [
-      "I am currently a Researcher at <strong>Microsoft Research Asia (MSRA)</strong>, focusing on <strong>3D vision</strong>, <strong>spatial intelligence</strong>, and <strong>embodied AI</strong>.",
+      "I am currently a Researcher at Microsoft Research Asia (MSRA), focusing on <strong>3D vision</strong>, <strong>spatial intelligence</strong>, and <strong>embodied AI</strong>.",
       "Prior to joining MSRA, I received my Ph.D. from the <strong>Beijing Institute of Technology (BIT)</strong> in 2025, advised by Prof. Yunde Jia. I also earned my B.Eng. and M.Eng. degrees from BIT in 2018 and 2021, respectively.",
-      "During my Ph.D., I gained extensive industry research experience in 3D object detection and end-to-end autonomous driving through research internships at <strong>NIO</strong>, <strong>DeepRoute.ai</strong>, and <strong>Horizon Robotics</strong>."
+      "During my Ph.D., I gained extensive industry research experience in 3D object detection and end-to-end autonomous driving through research internships at NIO, DeepRoute.ai, and Horizon Robotics."
     ]
   },
 
